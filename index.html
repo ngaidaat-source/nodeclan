@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<script>try{var t=localStorage.getItem("nc-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t="liquid";try{t=localStorage.getItem("nc-theme2")||t}catch(e){}document.documentElement.setAttribute("data-theme",t);})()</script>
 <meta name="description" content="NodeClan — 稳定、低延迟的全球网络节点服务。" />
 <title>NodeClan — 全球网络，触手可及</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2360a5fa'/%3E%3C/svg%3E" />
@@ -171,9 +171,54 @@
   .sw-item i{width:34px;height:18px;border-radius:6px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
   .sw-item[aria-pressed="true"]{border-color:var(--brand)}
   ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+  /* ===== LIQUID GLASS ===== */
+  .lg-bg{display:none}
+  [data-theme="liquid"]{--bg:#0b1020;--bg-soft:transparent;--card:rgba(255,255,255,.08);--text:#ffffff;--muted:rgba(255,255,255,.78);--line:rgba(255,255,255,.22);--brand:#7dd3fc;--brand-2:#f0abfc;--ink:rgba(255,255,255,.16);--ink-text:#fff;--head:rgba(255,255,255,.06);--glow1:transparent;--glow2:transparent;--shadow:rgba(0,0,0,.35);--cta-bg:rgba(255,255,255,.08);--cta-text:#fff;--cta-muted:rgba(255,255,255,.8);--radius:28px;--r-sm:14px;color-scheme:dark}
+  [data-theme="liquid"] .lg-bg{display:block;position:fixed;inset:0;z-index:-5;overflow:hidden;background:#0b1020}
+  .lg-bg b{position:absolute;border-radius:50%;filter:blur(40px);opacity:.9;will-change:transform}
+  .lg-bg b:nth-child(1){width:60vmax;height:60vmax;left:-15vmax;top:-20vmax;background:radial-gradient(circle,#3b82f6,transparent 65%);animation:lgA 18s ease-in-out infinite alternate}
+  .lg-bg b:nth-child(2){width:55vmax;height:55vmax;right:-20vmax;top:10vh;background:radial-gradient(circle,#ec4899,transparent 65%);animation:lgB 22s ease-in-out infinite alternate}
+  .lg-bg b:nth-child(3){width:50vmax;height:50vmax;left:10vw;bottom:-25vmax;background:radial-gradient(circle,#14b8a6,transparent 65%);animation:lgC 20s ease-in-out infinite alternate}
+  .lg-bg b:nth-child(4){width:35vmax;height:35vmax;left:40vw;top:30vh;background:radial-gradient(circle,#f59e0b,transparent 65%);animation:lgA 26s ease-in-out infinite alternate-reverse;opacity:.6}
+  .lg-bg i{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(#000,transparent 80%);-webkit-mask-image:linear-gradient(#000,transparent 80%)}
+  @keyframes lgA{to{transform:translate(25vw,20vh) scale(1.15)}}
+  @keyframes lgB{to{transform:translate(-30vw,25vh) scale(.9)}}
+  @keyframes lgC{to{transform:translate(20vw,-30vh) scale(1.2)}}
+  [data-theme="liquid"] body{background:transparent}
+  [data-theme="liquid"] .soft,[data-theme="liquid"] .hero::before{background:transparent;border-color:transparent}
+  [data-theme="liquid"] .hero::before{opacity:0}
+  [data-theme="liquid"] :is(header,.card,.stat,.btn,.pill,.final .box,.icon,.logo-mark,.sw-toggle,.sw-panel){
+    position:relative;isolation:isolate;
+    background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.28);
+    -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+    box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(255,255,255,.18),inset 0 0 22px rgba(255,255,255,.08),0 12px 40px -12px rgba(0,0,0,.45);
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background .5s;
+  }
+  [data-theme="liquid"].lg-refract :is(header,.card,.stat,.btn,.pill,.final .box,.sw-toggle,.sw-panel){
+    -webkit-backdrop-filter:url(#lg-filter) blur(3px) saturate(190%) brightness(1.08);backdrop-filter:url(#lg-filter) blur(3px) saturate(190%) brightness(1.08);
+  }
+  [data-theme="liquid"] header{border-width:0 0 1px;border-radius:0}
+  [data-theme="liquid"] :is(.card,.stat,.btn,.pill,.final .box,.sw-toggle)::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+    background:radial-gradient(220px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.35),transparent 60%);
+    opacity:.55;transition:opacity .3s;
+  }
+  [data-theme="liquid"] :is(.card,.stat,.btn,.pill,.sw-toggle):hover::before{opacity:1}
+  [data-theme="liquid"] :is(.btn,.sw-toggle,.pill):hover{transform:scale(1.06)}
+  [data-theme="liquid"] :is(.btn,.sw-toggle):active{transform:scale(.96)}
+  [data-theme="liquid"] .card:hover,[data-theme="liquid"] .stat:hover{transform:translateY(-4px) scale(1.015)}
+  [data-theme="liquid"] .btn-light,[data-theme="liquid"] .btn-dark{color:#fff}
+  [data-theme="liquid"] .final .box::after{display:none}
+  [data-theme="liquid"] .grad{background:linear-gradient(90deg,#7dd3fc,#f0abfc,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  [data-theme="liquid"] .sw-item{background:rgba(255,255,255,.08);color:#fff}
+  @media (prefers-reduced-motion:reduce){.lg-bg b{animation:none}}
 </style>
 </head>
 <body>
+<div class="lg-bg" aria-hidden="true"><b></b><b></b><b></b><b></b><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-filter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="lg-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header id="top">
   <div class="wrap nav">
@@ -280,7 +325,7 @@
 
 <script>
 (function(){
-  var themes=[["light","简约白","linear-gradient(90deg,#fff 50%,#2563eb 50%)"],["dark","暗夜","linear-gradient(90deg,#0a0b10 50%,#60a5fa 50%)"],["aurora","极光","linear-gradient(90deg,#22d3ee,#e879f9)"],["cyber","赛博","linear-gradient(90deg,#0d0221 40%,#ff2a6d 40% 70%,#05d9e8 70%)"],["brutal","野兽派","linear-gradient(90deg,#ffe66d 50%,#ff5c00 50%)"],["glass","玻璃","linear-gradient(135deg,#c7d2fe,#fbcfe8,#bae6fd)"],["washi","和风","linear-gradient(90deg,#f7f3ea 50%,#b5452b 50%)"],["terminal","终端","linear-gradient(90deg,#000 50%,#00ff41 50%)"],["ocean","海洋","linear-gradient(90deg,#0284c7,#14b8a6)"],["sunset","落日","linear-gradient(90deg,#f97316,#e11d48,#7c3aed)"],["mono","黑白","linear-gradient(90deg,#fff 50%,#000 50%)"],["candy","马卡龙","linear-gradient(90deg,#f9a8d4,#c4b5fd,#93c5fd)"]];
+  var themes=[["liquid","液态玻璃","linear-gradient(135deg,#3b82f6,#ec4899,#14b8a6)"],["light","简约白","linear-gradient(90deg,#fff 50%,#2563eb 50%)"],["dark","暗夜","linear-gradient(90deg,#0a0b10 50%,#60a5fa 50%)"],["aurora","极光","linear-gradient(90deg,#22d3ee,#e879f9)"],["cyber","赛博","linear-gradient(90deg,#0d0221 40%,#ff2a6d 40% 70%,#05d9e8 70%)"],["brutal","野兽派","linear-gradient(90deg,#ffe66d 50%,#ff5c00 50%)"],["glass","玻璃","linear-gradient(135deg,#c7d2fe,#fbcfe8,#bae6fd)"],["washi","和风","linear-gradient(90deg,#f7f3ea 50%,#b5452b 50%)"],["terminal","终端","linear-gradient(90deg,#000 50%,#00ff41 50%)"],["ocean","海洋","linear-gradient(90deg,#0284c7,#14b8a6)"],["sunset","落日","linear-gradient(90deg,#f97316,#e11d48,#7c3aed)"],["mono","黑白","linear-gradient(90deg,#fff 50%,#000 50%)"],["candy","马卡龙","linear-gradient(90deg,#f9a8d4,#c4b5fd,#93c5fd)"]];
   var root=document.documentElement, panel=document.getElementById("swPanel"), sw=document.getElementById("sw"), btn=document.getElementById("swBtn");
   var cur=root.getAttribute("data-theme")||"light";
   themes.forEach(function(t){
@@ -292,8 +337,8 @@
   btn.addEventListener("click",function(){ var o=sw.classList.toggle("open"); btn.setAttribute("aria-expanded",o); });
   document.addEventListener("click",function(e){ if(!sw.contains(e.target)){ sw.classList.remove("open"); btn.setAttribute("aria-expanded","false"); } });
   function set(name){
-    if(name==="light") root.removeAttribute("data-theme"); else root.setAttribute("data-theme",name);
-    try{localStorage.setItem("nc-theme",name)}catch(e){}
+    root.setAttribute("data-theme",name);
+    try{localStorage.setItem("nc-theme2",name)}catch(e){}
     [].forEach.call(panel.children,function(c,i){ c.setAttribute("aria-pressed", themes[i][0]===name?"true":"false"); });
   }
   function apply(name,x,y){
@@ -305,6 +350,31 @@
       root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+r+"px at "+x+"px "+y+"px)"]},{duration:650,easing:"cubic-bezier(.2,.8,.2,1)",pseudoElement:"::view-transition-new(root)"});
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  // displacement map: rounded-rect lens, edges bend inward
+  var N=256,c=document.createElement("canvas");c.width=c.height=N;var x=c.getContext("2d"),img=x.createImageData(N,N),d=img.data,band=0.22;
+  for(var j=0;j<N;j++)for(var i=0;i<N;i++){
+    var u=i/(N-1),v=j/(N-1),dx=0,dy=0;
+    var el=Math.min(u,1-u),et=Math.min(v,1-v);
+    if(el<band){var k=Math.pow(1-el/band,2);dx=(u<.5?1:-1)*k}
+    if(et<band){var k2=Math.pow(1-et/band,2);dy=(v<.5?1:-1)*k2}
+    var p=(j*N+i)*4;d[p]=128+dx*127;d[p+1]=128+dy*127;d[p+2]=128;d[p+3]=255;
+  }
+  x.putImageData(img,0,0);
+  document.getElementById("lg-map").setAttribute("href",c.toDataURL());
+  // refraction only where backdrop-filter:url() works (Chromium)
+  var chromium=!!window.chrome&&!/Firefox/.test(navigator.userAgent);
+  if(chromium) document.documentElement.classList.add("lg-refract");
+  // pointer-follow highlight
+  document.addEventListener("pointermove",function(e){
+    var t=e.target.closest&&e.target.closest(".card,.stat,.btn,.pill,.sw-toggle");
+    if(!t)return;var r=t.getBoundingClientRect();
+    t.style.setProperty("--mx",(e.clientX-r.left)+"px");t.style.setProperty("--my",(e.clientY-r.top)+"px");
+  },{passive:true});
 })();
 </script>
 </body>
